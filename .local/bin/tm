@@ -1,0 +1,42 @@
+#!/bin/bash
+
+if [ -z "$1" ]; then
+  echo "É necessário direcionar para o projeto. Digite o caminho raíz do diretório do projeto após o comando."
+  exit 1
+fi
+
+SESSION="Code"
+PROJECTLOCATION=$1
+
+tmux has-session -t $SESSION 2>/dev/null
+
+if [ $? != 0 ]; then
+  tmux new-session -d -s $SESSION -n "main"
+  tmux send-keys -t $SESSION:main "cd " $PROJECTLOCATION C-m
+  tmux send-keys -t $SESSION:main "clear" C-m
+  tmux send-keys -t $SESSION:main "vi ." C-m
+
+  tmux new-window -t $SESSION -n "term"
+  tmux send-keys -t $SESSION:term "cd " $PROJECTLOCATION C-m
+  tmux send-keys -t $SESSION:term "clear" C-m
+
+  tmux new-window -t $SESSION -n "git"
+  tmux send-keys -t $SESSION:git "cd " $PROJECTLOCATION C-m
+  tmux send-keys -t $SESSION:git "clear" C-m
+
+  tmux new-window -t $SESSION -n "ai"
+  tmux send-keys -t $SESSION:ai "cd " $PROJECTLOCATION C-m
+  tmux send-keys -t $SESSION:ai "clear" C-m
+
+  tmux new-window -t $SESSION -n "server"
+  tmux send-keys -t $SESSION:server "cd " $PROJECTLOCATION C-m
+  tmux send-keys -t $SESSION:server "clear" C-m
+
+  tmux new-window -t $SESSION -n "compiler"
+  tmux send-keys -t $SESSION:compiler "cd " $PROJECTLOCATION C-m
+  tmux send-keys -t $SESSION:compiler "clear" C-m
+
+  tmux select-window -t $SESSION:main
+fi
+
+tmux attach-session -t $SESSION
